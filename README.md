@@ -2,7 +2,7 @@
 
 Docker-based infrastructure for deploying and running the ScootArea full-stack web application.
 
-This repository contains the Docker configuration and deployment setup for running ScootArea using Docker Compose. It provides a multi-container environment for the frontend, backend and PostgreSQL database.
+This repository contains the Docker configuration and deployment setup for running ScootArea using Docker Compose. It provides a multi-container environment for the frontend, backend, and PostgreSQL database.
 
 ## Architecture
 
@@ -40,7 +40,7 @@ The application consists of three main services managed by Docker Compose:
 - **PostgreSQL** – Relational database.
 - **Docker Volumes** – Persistent database storage.
 - **Docker Networks** – Communication between application services.
-- **Prometheus** – Application metrics endpoint integration.
+- **Prometheus Metrics** – Backend application metrics endpoint.
 
 ## Project Structure
 
@@ -60,8 +60,6 @@ scootarea-infrastructure/
 └── README.md
 ```
 
-*Adjust the structure above to match the actual locations of your Dockerfiles and configuration files.*
-
 ## Prerequisites
 
 Before running the application, install:
@@ -70,43 +68,36 @@ Before running the application, install:
 - Docker Compose v2.
 - Git.
 
-Verify your installation:
-
-```bash
-docker --version
-docker compose version
-```
-
 ## Environment Configuration
 
 Create an environment file based on the provided example:
 
-```bash
-cp .env.example .env
+```text
+.env.example → .env
 ```
 
 Configure the required environment variables before starting the application.
 
-Do not commit `.env` files containing credentials, passwords, database connection strings or other secrets.
+Do not commit `.env` files containing credentials, passwords, database connection strings, or other secrets.
 
 ## Running the Application
 
 Clone the repository:
 
-```bash
+```text
 git clone <repository-url>
 cd scootarea-infrastructure
 ```
 
 Build the images and start the containers:
 
-```bash
+```text
 docker compose up -d --build
 ```
 
 Check running services:
 
-```bash
+```text
 docker compose ps
 ```
 
@@ -114,43 +105,43 @@ docker compose ps
 
 View resource consumption:
 
-```bash
+```text
 docker stats
 ```
 
 View application logs:
 
-```bash
+```text
 docker compose logs -f
 ```
 
 View logs for a specific service:
 
-```bash
+```text
 docker compose logs -f backend
 ```
 
 Execute commands inside a running container:
 
-```bash
+```text
 docker compose exec backend sh
 ```
 
 Restart a service:
 
-```bash
+```text
 docker compose restart backend
 ```
 
 Stop the application:
 
-```bash
+```text
 docker compose down
 ```
 
 To stop the application and remove its associated volumes:
 
-```bash
+```text
 docker compose down -v
 ```
 
@@ -160,7 +151,7 @@ docker compose down -v
 
 ### Docker Networking
 
-Docker Compose creates a dedicated network for communication between the application services.
+Docker Compose creates a dedicated network for communication between application services.
 
 Containers communicate with each other using their service names and internal container ports.
 
@@ -168,36 +159,17 @@ Containers communicate with each other using their service names and internal co
 
 PostgreSQL uses a Docker volume to preserve database data independently of the container lifecycle.
 
-This allows database data to remain available when containers are recreated, provided the volume is not removed.
+Database data remains available when containers are recreated, provided the associated volume is not removed.
 
 ## Monitoring and Troubleshooting
 
-Docker provides built-in tools for inspecting application health and resource consumption.
+Docker provides built-in tools for inspecting application status and resource consumption.
 
-Useful commands:
+The project uses Docker CLI commands to inspect containers, monitor resource usage, and troubleshoot application issues.
 
-```bash
-# Container status
-docker compose ps
-
-# CPU and memory consumption
-docker stats
-
-# Container logs
-docker compose logs -f
-
-# Inspect a container
-docker inspect <container-name>
-
-# Execute a command inside a container
-docker exec -it <container-name> sh
-```
-
-The backend also exposes a metrics endpoint for application monitoring, which can be integrated with Prometheus.
+The backend also exposes a metrics endpoint for application monitoring.
 
 ## Future Improvements
-
-Planned infrastructure improvements:
 
 - GitHub Actions CI/CD pipeline.
 - Automated Docker image builds.
