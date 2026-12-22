@@ -203,7 +203,6 @@ Planned infrastructure improvements:
 - Automated Docker image builds.
 - Automated deployment to a Linux server.
 - Prometheus and Grafana monitoring.
-- Centralized logging with Graylog.
 - Automated PostgreSQL backups.
 - Reverse proxy configuration with Nginx.
 - Infrastructure automation using Python and Bash.
